@@ -3,78 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PandaSave — تحميل الفيديوهات والصور بسهولة</title>
+  <meta name="description" content="PandaSave (com.mediasaver.app) — تطبيق أندرويد مجاني لحفظ الفيديوهات والصور والصوتيات من مواقع التواصل الاجتماعي بأعلى جودة." />
+  <title>PandaSave — Official App &amp; Privacy Policy</title>
   <style>
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #0d1117;
       color: #f0f6fc;
-      display: flex;
-      min-height: 100vh;
-      align-items: center;
-      justify-content: center;
+      line-height: 1.7;
       padding: 24px;
     }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
     .card {
-      max-width: 560px;
-      width: 100%;
       background: #161b22;
       border: 1px solid #30363d;
-      border-radius: 20px;
-      padding: 32px;
-      box-sizing: border-box;
-      text-align: center;
+      border-radius: 18px;
+      padding: 28px;
     }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 28px;
-      color: #3fb950;
-    }
-    p {
-      color: #8b949e;
-      line-height: 1.7;
-      margin: 0 0 24px;
-    }
+    .hero { text-align: center; }
+    h1 { margin: 0 0 10px; font-size: 30px; color: #3fb950; }
+    h2 { margin: 0 0 10px; font-size: 18px; color: #f0f6fc; }
+    p, li { color: #8b949e; margin: 0 0 12px; }
     .btn {
       display: inline-block;
       background: #238636;
       color: #ffffff;
       text-decoration: none;
-      padding: 12px 24px;
+      padding: 12px 26px;
       border-radius: 12px;
       font-weight: 700;
+      margin-top: 8px;
     }
     .meta {
-      margin-top: 24px;
+      margin-top: 18px;
       font-size: 13px;
       color: #8b949e;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
     }
-    a.link {
-      color: #58a6ff;
-      text-decoration: none;
+    a.link { color: #58a6ff; text-decoration: none; }
+    code {
+      background: #21262d;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #c9d1d9;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>PandaSave</h1>
-    <p>
-      تطبيق أندرويد مجاني وخفيف لحفظ الفيديوهات والصور والصوتيات من منصات التواصل الاجتماعي مباشرةً إلى هاتفك بأعلى جودة.
-    </p>
-    <a class="btn" href="https://github.com/anahbk12/pandasave-updates/releases/latest">
-      تحميل أحدث نسخة (APK)
-    </a>
-    <div class="meta">
-      <div>Package ID: <code>com.mediasaver.app</code></div>
-      <div>
-        Telegram Support:
-        <a class="link" href="https://t.me/PandaSaveMedia_bot">@PandaSaveMedia_bot</a>
+  <div class="container">
+    <main class="card hero">
+      <h1>PandaSave</h1>
+      <p>
+        تطبيق أندرويد مجاني وخفيف لحفظ الفيديوهات والصور والصوتيات من منصات التواصل الاجتماعي مباشرةً إلى مجلد التنزيلات والاستوديو بأعلى جودة.
+      </p>
+      <a class="btn" href="https://github.com/anahbk12/pandasave-updates/releases/latest">
+        تحميل أحدث نسخة (APK)
+      </a>
+      <div class="meta">
+        <span>Package: <code>com.mediasaver.app</code></span>
+        <span>Support: <a class="link" href="https://t.me/PandaSaveMedia_bot">@PandaSaveMedia_bot</a></span>
+        <span><a class="link" href="/app-ads.txt">app-ads.txt</a></span>
       </div>
-      <div>
-        <a class="link" href="/app-ads.txt">app-ads.txt</a>
-      </div>
-    </div>
-  </main>
+    </main>
+
+    <section class="card" dir="ltr">
+      <h2>Privacy Policy — PandaSave (com.mediasaver.app)</h2>
+      <p>
+        PandaSave respects your privacy. Downloaded media files are saved locally on your device storage and are never uploaded to third-party servers by the app.
+      </p>
+      <p>
+        To keep PandaSave free, the app integrates Start.io SDK for advertising, which may collect device identifiers (such as Android Advertising ID), IP address, and basic interaction metrics strictly for ad delivery and fraud prevention in accordance with Start.io privacy policies.
+      </p>
+      <p>
+        Optional browser cookies imported by the user remain stored privately on the user's device and can be cleared anytime from Settings. For support or privacy inquiries, contact <a class="link" href="https://t.me/PandaSaveMedia_bot">@PandaSaveMedia_bot</a>.
+      </p>
+    </section>
+  </div>
 </body>
 </html>
