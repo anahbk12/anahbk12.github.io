@@ -3,90 +3,284 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="PandaSave (com.mediasaver.app) — تطبيق أندرويد مجاني لحفظ الفيديوهات والصور والصوتيات من مواقع التواصل الاجتماعي بأعلى جودة." />
-  <title>PandaSave — Official App &amp; Privacy Policy</title>
+  <meta name="description" content="PandaSave (com.mediasaver.app) — تطبيق أندرويد مجاني لتحميل الفيديوهات والصور والصوتيات بدون علامة مائية بأعلى جودة." />
+  <title>PandaSave — تحميل تطبيق الأندرويد الرسمي</title>
   <style>
+    :root {
+      --bg: #070b0f;
+      --card: #111720;
+      --card-2: #0b1017;
+      --border: #233042;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --teal: #5eead4;
+      --link: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0d1117;
-      color: #f0f6fc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(16, 185, 129, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 22%, rgba(56, 189, 248, 0.10), transparent 34%),
+        var(--bg);
+      color: var(--text);
       line-height: 1.7;
-      padding: 24px;
+      padding: 20px 16px 40px;
     }
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       display: grid;
-      gap: 20px;
+      gap: 18px;
     }
     .card {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 18px;
-      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
     }
-    .hero { text-align: center; }
-    h1 { margin: 0 0 10px; font-size: 30px; color: #3fb950; }
-    h2 { margin: 0 0 10px; font-size: 18px; color: #f0f6fc; }
-    p, li { color: #8b949e; margin: 0 0 12px; }
-    .btn {
-      display: inline-block;
-      background: #238636;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 12px 26px;
-      border-radius: 12px;
-      font-weight: 700;
-      margin-top: 8px;
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
     }
-    .meta {
-      margin-top: 18px;
-      font-size: 13px;
-      color: #8b949e;
+    .logo-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: var(--card-2);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 36px rgba(34, 197, 94, 0.22);
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+    }
+    .platforms {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      gap: 8px;
+    }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 380px;
+      padding: 15px 26px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .cta-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .meta-line {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .ad-slot {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 54px;
+      padding-top: 4px;
+      overflow: hidden;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
-    a.link { color: #58a6ff; text-decoration: none; }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .feature h2 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #f1f5f9;
+    }
+    .feature p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .policy {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .policy-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .policy h2 {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .policy p + p { margin-top: 8px; }
     code {
-      background: #21262d;
+      background: var(--card-2);
+      border: 1px solid var(--border);
       padding: 2px 7px;
       border-radius: 6px;
-      color: #c9d1d9;
+      color: var(--teal);
+      font-size: 12px;
     }
+    a.link { color: var(--link); text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
     <main class="card hero">
-      <h1>PandaSave</h1>
-      <p>
-        تطبيق أندرويد مجاني وخفيف لحفظ الفيديوهات والصور والصوتيات من منصات التواصل الاجتماعي مباشرةً إلى مجلد التنزيلات والاستوديو بأعلى جودة.
-      </p>
-      <a class="btn" href="https://github.com/anahbk12/pandasave-updates/releases/latest">
-        تحميل أحدث نسخة (APK)
+      <div class="logo-box" aria-hidden="true">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <circle cx="17" cy="18" r="8" fill="#1E293B"/>
+          <circle cx="47" cy="18" r="8" fill="#1E293B"/>
+          <ellipse cx="32" cy="34" rx="22" ry="19" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+          <ellipse cx="23" cy="30" rx="5.5" ry="6.5" transform="rotate(-12 23 30)" fill="#1E293B"/>
+          <ellipse cx="41" cy="30" rx="5.5" ry="6.5" transform="rotate(12 41 30)" fill="#1E293B"/>
+          <circle cx="24" cy="29" r="1.8" fill="#FFFFFF"/>
+          <circle cx="40" cy="29" r="1.8" fill="#FFFFFF"/>
+          <path d="M27 42L32 48L37 42H34V35H30V42H27Z" fill="#22C55E"/>
+        </svg>
+      </div>
+
+      <div>
+        <h1>PandaSave</h1>
+        <p class="subtitle">
+          تحميل سريع للفيديوهات والصور والصوتيات بدون علامة مائية — مجاناً 100% للأندرويد
+        </p>
+      </div>
+
+      <div class="platforms">
+        <span class="pill">𝕏 تويتر / X</span>
+        <span class="pill">يوتيوب HD &amp; MP3</span>
+        <span class="pill">إنستغرام</span>
+        <span class="pill">تيك توك بدون لوجو</span>
+        <span class="pill">فيسبوك</span>
+      </div>
+
+      <a id="download-btn"
+         class="cta-btn"
+         href="https://github.com/anahbk12/pandasave-updates/releases/download/v2.5.5/PandaSave-v2.5.5.apk">
+        <span>⬇️</span>
+        <span id="download-label">تحميل PandaSave للأندرويد (v2.5.5 APK)</span>
       </a>
-      <div class="meta">
-        <span>Package: <code>com.mediasaver.app</code></span>
-        <span>Support: <a class="link" href="https://t.me/PandaSaveMedia_bot">@PandaSaveMedia_bot</a></span>
-        <span><a class="link" href="/app-ads.txt">app-ads.txt</a></span>
+
+      <div id="version-meta" class="meta-line">
+        الإصدار v2.5.5 • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات
+      </div>
+
+      <div class="ad-slot" aria-label="Advertisement">
+        <script>
+          atOptions = {
+            'key': '3ee73afee8cacea4bfc2c629adbd5422',
+            'format': 'iframe',
+            'height': 50,
+            'width': 320,
+            'params': {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/3ee73afee8cacea4bfc2c629adbd5422"></script>
       </div>
     </main>
 
-    <section class="card" dir="ltr">
+    <section class="grid">
+      <div class="feature">
+        <h2>🎬 جودات متعددة + MP3</h2>
+        <p>حمّل بجودة HD / 720p / 480p أو استخرج الصوت MP3 مباشرة مع حفظ سريع في مجلد التنزيلات والاستوديو.</p>
+      </div>
+      <div class="feature">
+        <h2>🔄 تحديثات تلقائية من التطبيق</h2>
+        <p>يوصلك إشعار فوري بأي إصدار جديد داخل التطبيق مع دعم استيراد الكوكيز لروابط يوتيوب و X المقيدة.</p>
+      </div>
+      <div class="feature">
+        <h2>⚡ مشاركة سريعة من أي تطبيق</h2>
+        <p>اعمل Share لأي فيديو من تيك توك أو إنستغرام أو X أو يوتيوب واختار PandaSave للتحميل الفوري.</p>
+      </div>
+      <div class="feature">
+        <h2>📲 طريقة التثبيت</h2>
+        <p>نزّل ملف APK، افتحه، واسمح بالتثبيت من مصادر غير معروفة لمرة واحدة فقط للاستمتاع بالتطبيق.</p>
+      </div>
+    </section>
+
+    <footer class="card policy" dir="ltr">
+      <div class="policy-head">
+        <span>Package: <code>com.mediasaver.app</code></span>
+        <a class="link" href="/app-ads.txt">app-ads.txt</a>
+      </div>
       <h2>Privacy Policy — PandaSave (com.mediasaver.app)</h2>
       <p>
         PandaSave respects your privacy. Downloaded media files are saved locally on your device storage and are never uploaded to third-party servers by the app.
       </p>
       <p>
-        To keep PandaSave free, the app integrates Start.io SDK for advertising, which may collect device identifiers (such as Android Advertising ID), IP address, and basic interaction metrics strictly for ad delivery and fraud prevention in accordance with Start.io privacy policies.
+        To keep PandaSave free, the app integrates Start.io SDK and third-party ad partners, which may collect device identifiers (such as Android Advertising ID), IP address, and basic interaction metrics strictly for ad delivery and fraud prevention.
       </p>
       <p>
-        Optional browser cookies imported by the user remain stored privately on the user's device and can be cleared anytime from Settings. For support or privacy inquiries, contact <a class="link" href="https://t.me/PandaSaveMedia_bot">@PandaSaveMedia_bot</a>.
+        Optional browser cookies imported by the user remain stored privately on the user's device and can be cleared anytime from Settings. For support or privacy inquiries, contact <a class="link" href="mailto:anahbk12@gmail.com">anahbk12@gmail.com</a>.
       </p>
-    </section>
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      fetch("https://raw.githubusercontent.com/anahbk12/pandasave-updates/main/update.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (info) {
+          if (!info || !info.apkUrl || !info.versionName) return;
+          if (!String(info.apkUrl).startsWith("https://")) return;
+          var btn = document.getElementById("download-btn");
+          var label = document.getElementById("download-label");
+          var meta = document.getElementById("version-meta");
+          if (btn) btn.href = info.apkUrl;
+          if (label) label.textContent = "تحميل PandaSave للأندرويد (v" + info.versionName + " APK)";
+          if (meta) meta.textContent = "الإصدار v" + info.versionName + " • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات";
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
