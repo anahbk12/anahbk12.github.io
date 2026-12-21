@@ -91,14 +91,15 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      max-width: 380px;
-      padding: 15px 26px;
+      max-width: 460px;
+      padding: 15px 24px;
       border-radius: 15px;
       background: linear-gradient(135deg, #22c55e, #10b981);
       color: #052e16;
       text-decoration: none;
       font-weight: 900;
-      font-size: 16px;
+      font-size: 15.5px;
+      white-space: nowrap;
       box-shadow: 0 10px 30px rgba(34, 197, 94, 0.35);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
@@ -112,8 +113,6 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 54px;
-      padding-top: 4px;
       overflow: hidden;
     }
     .grid {
@@ -207,7 +206,7 @@
          class="cta-btn"
          href="https://github.com/anahbk12/pandasave-updates/releases/download/v2.5.5/PandaSave-v2.5.5.apk">
         <span>⬇️</span>
-        <span id="download-label">تحميل PandaSave للأندرويد (v2.5.5 APK)</span>
+        <span id="download-label">تحميل PandaSave للأندرويد <span dir="ltr">(v2.5.5 APK)</span></span>
       </a>
 
       <div id="version-meta" class="meta-line">
@@ -276,7 +275,7 @@
           var label = document.getElementById("download-label");
           var meta = document.getElementById("version-meta");
           if (btn) btn.href = info.apkUrl;
-          if (label) label.textContent = "تحميل PandaSave للأندرويد (v" + info.versionName + " APK)";
+          if (label) label.innerHTML = 'تحميل PandaSave للأندرويد <span dir="ltr">(v' + info.versionName + ' APK)</span>';
           if (meta) meta.textContent = "الإصدار v" + info.versionName + " • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات";
         })
         .catch(function () {});
