@@ -169,6 +169,48 @@
     }
     a.link { color: var(--link); text-decoration: none; }
     a.link:hover { text-decoration: underline; }
+    .support-note {
+      width: 100%;
+      max-width: 460px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      text-align: center;
+      display: grid;
+      gap: 8px;
+    }
+    .support-note[hidden] { display: none; }
+    .support-note strong {
+      font-size: 13.5px;
+      color: var(--teal);
+    }
+    .support-note p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .support-reload {
+      justify-self: center;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .support-reload:hover { border-color: var(--accent); color: var(--teal); }
+    .ps-bait {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -213,7 +255,7 @@
         الإصدار v2.5.6 • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات
       </div>
 
-      <div class="ad-slot" aria-label="Advertisement">
+      <div id="ps-banner-wrap" class="ad-slot" aria-label="Advertisement">
         <script>
           atOptions = {
             'key': '3ee73afee8cacea4bfc2c629adbd5422',
@@ -223,8 +265,18 @@
             'params': {}
           };
         </script>
-        <script data-cfasync="false" src="https://bicea.org/22/3ee73afee8cacea4bfc2c629adbd5422"></script>
+        <script data-cfasync="false"
+                src="https://bicea.org/22/3ee73afee8cacea4bfc2c629adbd5422"
+                onload="window.__psAdLoaded=true"
+                onerror="window.__psAdBlocked=true"></script>
       </div>
+
+      <div id="ps-support-note" class="support-note" hidden>
+        <strong>💚 ادعم استمرار PandaSave مجاناً</strong>
+        <p>لاحظنا إن مانع الإعلانات شغّال عندك. تقدر تحمّل التطبيق عادي، ولو حابب تدعم استمرار التحديثات المجانية، عطّل مانع الإعلانات للموقع واضغط تحديث.</p>
+        <button type="button" class="support-reload" onclick="location.reload()">🔄 تحديث الصفحة</button>
+      </div>
+      <div id="ps-bait" class="ps-bait adsbox ad-banner pub_300x250" aria-hidden="true">&nbsp;</div>
     </main>
 
     <section class="grid">
@@ -279,6 +331,39 @@
           if (meta) meta.textContent = "الإصدار v" + info.versionName + " • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات";
         })
         .catch(function () {});
+
+      function checkAdSupport() {
+        var wrap = document.getElementById("ps-banner-wrap");
+        var note = document.getElementById("ps-support-note");
+        var bait = document.getElementById("ps-bait");
+        if (!note) return;
+
+        var hasIframe = !!(wrap && wrap.querySelector("iframe"));
+        if (hasIframe && wrap && getComputedStyle(wrap).display !== "none" && wrap.offsetHeight > 0) {
+          note.hidden = true;
+          return;
+        }
+
+        var baitHidden = false;
+        if (bait) {
+          var bs = getComputedStyle(bait);
+          baitHidden = bs.display === "none" || bs.visibility === "hidden" || bait.offsetHeight === 0;
+        }
+        var wrapHidden = !!(wrap && (getComputedStyle(wrap).display === "none" || getComputedStyle(wrap).visibility === "hidden"));
+
+        if (window.__psAdBlocked || baitHidden || wrapHidden || (!window.__psAdLoaded && !hasIframe)) {
+          note.hidden = false;
+        }
+      }
+
+      if (document.readyState === "complete") {
+        setTimeout(checkAdSupport, 2000);
+      } else {
+        window.addEventListener("load", function () {
+          setTimeout(checkAdSupport, 2000);
+        });
+      }
+      setTimeout(checkAdSupport, 4500);
     })();
   </script>
 </body>
