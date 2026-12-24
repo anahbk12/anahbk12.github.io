@@ -217,18 +217,22 @@
       gap: 10px;
     }
     .instapay-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 16px;
       flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
+      box-shadow: 0 6px 20px rgba(91, 33, 182, 0.35);
+      overflow: hidden;
+    }
+    .instapay-word {
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .instapay-word .ip-accent {
+      color: #fb923c;
     }
     .donate-info {
       display: grid;
@@ -352,9 +356,28 @@
 
       <div class="donate-row">
         <div class="instapay-brand">
-          <div class="instapay-badge" aria-hidden="true">⚡</div>
+          <div class="instapay-badge" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="ipBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B0764"/>
+                  <stop offset="55%" stop-color="#6D28D9"/>
+                  <stop offset="100%" stop-color="#0D9488"/>
+                </linearGradient>
+                <linearGradient id="ipSwift" x1="18" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FB923C"/>
+                  <stop offset="100%" stop-color="#2DD4BF"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="url(#ipBg)"/>
+              <circle cx="21" cy="20" r="3.4" fill="#FB923C"/>
+              <rect x="18" y="27" width="6" height="19" rx="3" fill="#FFFFFF"/>
+              <path d="M29 21H39.5C45.3 21 49.5 24.7 49.5 30C49.5 35.3 45.3 39 39.5 39H35V46H29V21ZM35 26.5V33.5H39.2C41.8 33.5 43.4 32.1 43.4 30C43.4 27.9 41.8 26.5 39.2 26.5H35Z" fill="#FFFFFF"/>
+              <path d="M16 49C25 45 36 42 48 44L44 40.5M48 44L43 47.5" stroke="url(#ipSwift)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
           <div class="donate-info">
-            <span class="donate-label">InstaPay • تحويل فوري</span>
+            <span class="donate-label"><span class="instapay-word" dir="ltr">Insta<span class="ip-accent">Pay</span></span> • تحويل فوري</span>
             <span class="donate-sub">حساب المطور مخفي وجاهز للنسخ المباشر</span>
           </div>
         </div>
