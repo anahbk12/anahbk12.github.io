@@ -338,8 +338,10 @@
         var bait = document.getElementById("ps-bait");
         if (!note) return;
 
-        var hasIframe = !!(wrap && wrap.querySelector("iframe"));
-        if (hasIframe && wrap && getComputedStyle(wrap).display !== "none" && wrap.offsetHeight > 0) {
+        var wrapStyle = wrap ? getComputedStyle(wrap) : null;
+        var hasAdEl = !!(wrap && wrap.querySelector("iframe, img, a, ins"));
+        var wrapVisible = !!(wrap && wrapStyle && wrapStyle.display !== "none" && wrapStyle.visibility !== "hidden" && wrap.offsetHeight >= 30);
+        if (hasAdEl && wrapVisible) {
           note.hidden = true;
           return;
         }
@@ -349,9 +351,9 @@
           var bs = getComputedStyle(bait);
           baitHidden = bs.display === "none" || bs.visibility === "hidden" || bait.offsetHeight === 0;
         }
-        var wrapHidden = !!(wrap && (getComputedStyle(wrap).display === "none" || getComputedStyle(wrap).visibility === "hidden"));
+        var wrapHidden = !!(wrapStyle && (wrapStyle.display === "none" || wrapStyle.visibility === "hidden"));
 
-        if (window.__psAdBlocked || baitHidden || wrapHidden || (!window.__psAdLoaded && !hasIframe)) {
+        if (window.__psAdBlocked || baitHidden || wrapHidden || !hasAdEl || !wrapVisible) {
           note.hidden = false;
         }
       }
