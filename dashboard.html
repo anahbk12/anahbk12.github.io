@@ -6,10 +6,18 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>PandaSave — لوحة الإحصائيات</title>
   <script>
-    // Automatically exclude owner's browser from GoatCounter counts when opening the dashboard
+    // Automatically exclude owner's browser from GoatCounter counts & allow 1-click #token= mobile import
     try {
       localStorage.setItem("ps_owner", "1");
       localStorage.setItem("skipgc", "t");
+      if (window.location.hash && window.location.hash.indexOf("token=") !== -1) {
+        var hp = new URLSearchParams(window.location.hash.slice(1));
+        var tkn = (hp.get("token") || "").trim();
+        if (tkn) {
+          localStorage.setItem("ps_gc_read_token", tkn);
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      }
     } catch (e) {}
   </script>
   <style>
@@ -27,6 +35,10 @@
       --danger: #f87171;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       background:
@@ -35,20 +47,23 @@
         var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 20px 16px 44px;
+      padding: 16px 12px 44px;
     }
     .wrap {
       max-width: 960px;
+      width: 100%;
       margin: 0 auto;
       display: grid;
-      gap: 16px;
+      gap: 14px;
+      min-width: 0;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px;
+      padding: 16px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+      min-width: 0;
     }
     .topbar {
       display: flex;
@@ -167,10 +182,12 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      min-width: 0;
     }
     .token-input {
-      flex: 1;
-      min-width: 220px;
+      flex: 1 1 220px;
+      min-width: 0;
+      width: 100%;
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -179,6 +196,28 @@
       font-size: 13px;
       direction: ltr;
       outline: none;
+    }
+    .connected-bar {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .connected-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #a7f3d0;
+    }
+    .dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
     }
     .token-input:focus { border-color: var(--accent); }
     .hint { font-size: 12px; color: var(--muted); }
@@ -339,19 +378,28 @@
     </header>
 
     <section id="token-card" class="card token-card">
-      <div class="token-head">
-        <h2>🔑 ربط إحصائيات الزوار (مرة واحدة فقط)</h2>
-        <a class="btn btn-soft" href="https://pandasave.goatcounter.com/user/api" target="_blank" rel="noopener noreferrer">
-          إنشاء توكن قراءة من GoatCounter ↗
-        </a>
+      <div id="token-setup-box" style="display:grid;gap:12px;">
+        <div class="token-head">
+          <h2>🔑 ربط إحصائيات الزوار (مرة واحدة فقط)</h2>
+          <a class="btn btn-soft" href="https://pandasave.goatcounter.com/user/api" target="_blank" rel="noopener noreferrer">
+            إنشاء توكن قراءة من GoatCounter ↗
+          </a>
+        </div>
+        <p class="hint">
+          افتح الرابط اللي فوق، اضغط <strong>Add new</strong>، علّم على <strong>Read statistics</strong> فقط، وانسخ التوكن والصقه هنا. التوكن بيتحفظ في متصفحك لوحده ومحدش غيرك يشوفه.
+        </p>
+        <div class="token-row">
+          <input id="gc-token-input" type="password" class="token-input" placeholder="Paste your GoatCounter API token here..." />
+          <button id="save-token-btn" type="button" class="btn btn-primary">حفظ وعرض الإحصائيات</button>
+        </div>
       </div>
-      <p class="hint">
-        افتح الرابط اللي فوق، اضغط <strong>Add new</strong>، علّم على <strong>Read statistics</strong> فقط، وانسخ التوكن والصقه هنا. التوكن بيتحفظ في متصفحك لوحده ومحدش غيرك يشوفه.
-      </p>
-      <div class="token-row">
-        <input id="gc-token-input" type="password" class="token-input" placeholder="Paste your GoatCounter API token here..." />
-        <button id="save-token-btn" type="button" class="btn btn-primary">حفظ وعرض الإحصائيات</button>
-        <button id="clear-token-btn" type="button" class="btn" style="display:none;">تغيير / مسح التوكن</button>
+
+      <div id="connected-bar" class="connected-bar">
+        <span class="connected-status"><span class="dot-live"></span> متصل بحساب pandasave.goatcounter.com</span>
+        <div class="top-actions">
+          <button id="copy-mobile-link-btn" type="button" class="btn btn-soft">📱 نسخ رابط سريع للموبايل</button>
+          <button id="clear-token-btn" type="button" class="btn">تغيير التوكن</button>
+        </div>
       </div>
       <div id="api-error" class="status-err"></div>
     </section>
@@ -428,8 +476,15 @@
       var tokenInput = document.getElementById("gc-token-input");
       var saveBtn = document.getElementById("save-token-btn");
       var clearBtn = document.getElementById("clear-token-btn");
-      var tokenCard = document.getElementById("token-card");
+      var copyMobileBtn = document.getElementById("copy-mobile-link-btn");
+      var setupBox = document.getElementById("token-setup-box");
+      var connectedBar = document.getElementById("connected-bar");
       var errBox = document.getElementById("api-error");
+
+      function updateTokenUi(hasToken) {
+        if (setupBox) setupBox.style.display = hasToken ? "none" : "grid";
+        if (connectedBar) connectedBar.style.display = hasToken ? "flex" : "none";
+      }
 
       function getToken() {
         try { return (localStorage.getItem(TOKEN_KEY) || "").trim(); } catch (e) { return ""; }
@@ -511,11 +566,10 @@
 
       function loadGoatCounterStats() {
         var token = getToken();
+        updateTokenUi(!!token);
         if (!token) {
-          if (clearBtn) clearBtn.style.display = "none";
           return;
         }
-        if (clearBtn) clearBtn.style.display = "inline-flex";
         if (tokenInput) tokenInput.value = token;
         showErr("");
 
@@ -632,8 +686,24 @@
         clearBtn.addEventListener("click", function () {
           setToken("");
           if (tokenInput) tokenInput.value = "";
-          clearBtn.style.display = "none";
+          updateTokenUi(false);
           showErr("");
+        });
+      }
+
+      if (copyMobileBtn) {
+        copyMobileBtn.addEventListener("click", function () {
+          var tkn = getToken();
+          if (!tkn) return;
+          var url = window.location.origin + window.location.pathname + "#token=" + encodeURIComponent(tkn);
+          var done = function () {
+            var prev = copyMobileBtn.textContent;
+            copyMobileBtn.textContent = "✅ تم نسخ الرابط السريع";
+            setTimeout(function () { copyMobileBtn.textContent = prev; }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(function () {});
+          }
         });
       }
 
