@@ -5,6 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="PandaSave (com.mediasaver.app) — تطبيق أندرويد مجاني لتحميل الفيديوهات والصور والصوتيات بدون علامة مائية بأعلى جودة." />
   <title>PandaSave — تحميل تطبيق الأندرويد الرسمي</title>
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("owner") === "1" || params.get("me") === "1") {
+          localStorage.setItem("ps_owner", "1");
+          localStorage.setItem("skipgc", "t");
+          history.replaceState(null, "", window.location.pathname + window.location.hash);
+        } else if (params.get("owner") === "0" || params.get("me") === "0") {
+          localStorage.removeItem("ps_owner");
+          localStorage.removeItem("skipgc");
+          history.replaceState(null, "", window.location.pathname + window.location.hash);
+        }
+        if (localStorage.getItem("ps_owner") === "1" || localStorage.getItem("skipgc") === "t") {
+          window.goatcounter = { no_onload: true };
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #070b0f;
@@ -160,6 +179,30 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 4px 10px;
+    }
+    .owner-bar {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      font-size: 12px;
+      color: #a7f3d0;
+    }
+    .owner-bar a, .owner-bar button {
+      color: #34d399;
+      background: transparent;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
     }
     .ad-slot {
       width: 100%;
@@ -333,6 +376,12 @@
 </head>
 <body>
   <div class="container">
+    <div id="owner-bar" class="owner-bar">
+      <span>👁️ وضع المالك مفعّل — زياراتك وتحميلاتك من هذا المتصفح لا تُحسب</span>
+      <a href="https://pandasave.goatcounter.com" target="_blank" rel="noopener noreferrer">لوحة الإحصائيات ↗</a>
+      <button id="disable-owner-btn" type="button">إلغاء الاستثناء</button>
+    </div>
+
     <main class="card hero">
       <div class="logo-box" aria-hidden="true">
         <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
@@ -360,6 +409,7 @@
         <span class="pill">إنستغرام (ريلز + كل الصور)</span>
         <span class="pill">يوتيوب HD &amp; MP3</span>
         <span class="pill">فيسبوك (فيديو + صور)</span>
+        <span class="pill">واتساب (حفظ + قص الحالات 30 ث)</span>
       </div>
 
       <a id="download-btn"
@@ -590,7 +640,58 @@
           }
         })
         .catch(function () {});
+
+      function isOwnerDevice() {
+        try {
+          return localStorage.getItem("ps_owner") === "1" || localStorage.getItem("skipgc") === "t";
+        } catch (e) { return false; }
+      }
+
+      if (isOwnerDevice()) {
+        var bar = document.getElementById("owner-bar");
+        if (bar) bar.style.display = "flex";
+        var disBtn = document.getElementById("disable-owner-btn");
+        if (disBtn) {
+          disBtn.addEventListener("click", function () {
+            try {
+              localStorage.removeItem("ps_owner");
+              localStorage.removeItem("skipgc");
+            } catch (e) {}
+            window.location.reload();
+          });
+        }
+      }
+
+      function trackEvent(path, title) {
+        if (isOwnerDevice()) return;
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.goatcounter.count({ path: path, title: title, event: true });
+          }
+        } catch (e) {}
+      }
+
+      var dlBtn = document.getElementById("download-btn");
+      if (dlBtn) {
+        dlBtn.addEventListener("click", function () {
+          trackEvent("/download-apk", "Download PandaSave APK");
+        });
+      }
+      var relLinkEl = document.getElementById("release-page-link");
+      if (relLinkEl) {
+        relLinkEl.addEventListener("click", function () {
+          trackEvent("/github-releases", "GitHub Releases Click");
+        });
+      }
+      var ipBtn = document.getElementById("copy-instapay-btn");
+      if (ipBtn) {
+        ipBtn.addEventListener("click", function () {
+          trackEvent("/support-instapay", "Support InstaPay Click");
+        });
+      }
     })();
   </script>
+  <script data-goatcounter="https://pandasave.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
