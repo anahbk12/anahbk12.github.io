@@ -54,8 +54,13 @@
       width: 100%;
       margin: 0 auto;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
       min-width: 0;
+    }
+    .wrap > * {
+      min-width: 0;
+      max-width: 100%;
     }
     .card {
       background: var(--card);
@@ -64,6 +69,7 @@
       padding: 16px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
       min-width: 0;
+      max-width: 100%;
     }
     .topbar {
       display: flex;
@@ -185,7 +191,7 @@
       min-width: 0;
     }
     .token-input {
-      flex: 1 1 220px;
+      flex: 1 1 180px;
       min-width: 0;
       width: 100%;
       background: var(--card-2);
@@ -196,6 +202,10 @@
       font-size: 13px;
       direction: ltr;
       outline: none;
+    }
+    @media (max-width: 520px) {
+      .token-row { flex-direction: column; }
+      .token-row .btn { width: 100%; }
     }
     .connected-bar {
       display: none;
