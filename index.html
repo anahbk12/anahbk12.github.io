@@ -108,6 +108,59 @@
       font-size: 13px;
       color: var(--muted);
     }
+    .trust-box {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: grid;
+      gap: 8px;
+      text-align: center;
+    }
+    .trust-line {
+      font-size: 13px;
+      font-weight: 700;
+      color: #dcfce7;
+      line-height: 1.65;
+    }
+    .trust-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .trust-badge-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 34, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .trust-badge-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      color: #86efac;
+    }
+    .sha-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(10, 16, 23, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
     .ad-slot {
       width: 100%;
       display: flex;
@@ -313,11 +366,29 @@
          class="cta-btn"
          href="https://github.com/anahbk12/pandasave-updates/releases/download/v2.5.7/PandaSave-v2.5.7.apk">
         <span>⬇️</span>
-        <span id="download-label">تحميل PandaSave للأندرويد <span dir="ltr">(v2.5.7 APK)</span></span>
+        <span id="download-label">تحميل PandaSave للأندرويد <span dir="ltr">(109 MB • v2.5.7)</span></span>
       </a>
 
       <div id="version-meta" class="meta-line">
-        الإصدار v2.5.7 • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات
+        <span dir="ltr">109 MB • v2.5.7</span> • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات
+      </div>
+
+      <div class="trust-box" aria-label="الأمان والتحقق">
+        <div class="trust-line">
+          🛡️ آمن ومفحوص 100% — بيطلب فقط تفعيل المصادر غير المعروفة لأنه غير منشور على Play Store
+        </div>
+        <div class="trust-links">
+          <a id="release-page-link"
+             class="trust-badge-link"
+             href="https://github.com/anahbk12/pandasave-updates/releases/tag/v2.5.7"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span>📦 صفحة الإصدار الرسمي على GitHub Releases</span>
+          </a>
+          <span id="sha-badge" class="sha-pill" dir="ltr" title="SHA-256 Official Release Digest">
+            SHA-256: 046d09f7…4421
+          </span>
+        </div>
       </div>
 
       <div class="ad-slot" aria-label="Advertisement">
@@ -348,8 +419,8 @@
         <p>اعمل Share لأي فيديو أو ألبوم صور من تيك توك أو إنستغرام أو X أو يوتيوب لتحميل فوري بدون تعقيد، مع تحديثات تلقائية داخل التطبيق.</p>
       </div>
       <div class="feature">
-        <h2>📲 طريقة التثبيت</h2>
-        <p>نزّل ملف APK، افتحه، واسمح بالتثبيت من مصادر غير معروفة لمرة واحدة فقط للاستمتاع بالتطبيق.</p>
+        <h2>📲 طريقة التثبيت والأمان</h2>
+        <p>الملف رسمي وموثق عبر GitHub Releases — نزّل ملف APK وافتحه واسمح بالتثبيت من المصادر غير المعروفة لمرة واحدة لأنه غير منشور على Play Store.</p>
       </div>
     </section>
 
@@ -411,19 +482,45 @@
 
   <script>
     (function () {
-      fetch("https://raw.githubusercontent.com/anahbk12/pandasave-updates/main/update.json", { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (info) {
-          if (!info || !info.apkUrl || !info.versionName) return;
-          if (!String(info.apkUrl).startsWith("https://")) return;
-          var btn = document.getElementById("download-btn");
-          var label = document.getElementById("download-label");
-          var meta = document.getElementById("version-meta");
-          if (btn) btn.href = info.apkUrl;
-          if (label) label.innerHTML = 'تحميل PandaSave للأندرويد <span dir="ltr">(v' + info.versionName + ' APK)</span>';
-          if (meta) meta.textContent = "الإصدار v" + info.versionName + " • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات";
-        })
-        .catch(function () {});
+      Promise.all([
+        fetch("https://raw.githubusercontent.com/anahbk12/pandasave-updates/main/update.json", { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; }),
+        fetch("https://api.github.com/repos/anahbk12/pandasave-updates/releases/latest", { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; })
+      ]).then(function (results) {
+        var info = results[0];
+        var rel = results[1];
+        var versionName = (info && info.versionName) ? String(info.versionName) : (rel && rel.tag_name ? String(rel.tag_name).replace(/^v/i, "") : "");
+        var apkUrl = (info && info.apkUrl && String(info.apkUrl).startsWith("https://")) ? info.apkUrl : "";
+        var apkAsset = rel && Array.isArray(rel.assets) ? rel.assets.find(function (a) { return /\.apk$/i.test(a.name || ""); }) : null;
+        if (!apkUrl && apkAsset && apkAsset.browser_download_url) apkUrl = apkAsset.browser_download_url;
+        if (!versionName) return;
+
+        var sizeLabel = "";
+        if (apkAsset && typeof apkAsset.size === "number" && apkAsset.size > 0) {
+          sizeLabel = Math.round(apkAsset.size / (1024 * 1024)) + " MB";
+        }
+        var verBadge = sizeLabel ? (sizeLabel + " • v" + versionName) : ("v" + versionName + " APK");
+
+        var btn = document.getElementById("download-btn");
+        var label = document.getElementById("download-label");
+        var meta = document.getElementById("version-meta");
+        var relLink = document.getElementById("release-page-link");
+        var shaBadge = document.getElementById("sha-badge");
+
+        if (btn && apkUrl) btn.href = apkUrl;
+        if (label) label.innerHTML = 'تحميل PandaSave للأندرويد <span dir="ltr">(' + verBadge + ')</span>';
+        if (meta) meta.innerHTML = '<span dir="ltr">' + verBadge + '</span> • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات';
+        if (relLink && rel && rel.html_url) relLink.href = rel.html_url;
+        if (shaBadge && apkAsset && apkAsset.digest) {
+          var cleanHash = String(apkAsset.digest).replace(/^sha256:/i, "");
+          if (cleanHash.length >= 16) {
+            shaBadge.textContent = "SHA-256: " + cleanHash.slice(0, 8) + "…" + cleanHash.slice(-4);
+          }
+        }
+      }).catch(function () {});
 
       var instaPayTarget = ["0114", "9954", "092"].join("");
       var walletTarget = "";
