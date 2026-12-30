@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PandaSave — لوحة الإحصائيات</title>
+  <script>
+    // Automatically exclude owner's browser from GoatCounter counts when opening the dashboard
+    try {
+      localStorage.setItem("ps_owner", "1");
+      localStorage.setItem("skipgc", "t");
+    } catch (e) {}
+  </script>
+  <style>
+    :root {
+      --bg: #070b0f;
+      --card: #111720;
+      --card-2: #0b1017;
+      --border: #233042;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-dark: #10b981;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --blue: #38bdf8;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 16% 8%, rgba(16, 185, 129, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.10), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 16px 44px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #102a23, #0b1320);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand h1 { font-size: 20px; font-weight: 900; }
+    .brand p { font-size: 12.5px; color: var(--muted); }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #052e16;
+      border: none;
+      font-weight: 900;
+    }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--accent);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .owner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .token-card {
+      border-color: rgba(56, 189, 248, 0.4);
+      display: grid;
+      gap: 12px;
+    }
+    .token-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .token-head h2 { font-size: 15.5px; font-weight: 800; }
+    .token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .token-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 13px;
+      direction: ltr;
+      outline: none;
+    }
+    .token-input:focus { border-color: var(--accent); }
+    .hint { font-size: 12px; color: var(--muted); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: grid;
+      gap: 6px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 28px; font-weight: 900; color: var(--text); line-height: 1.15; }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .chart-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 150px;
+      padding: 12px 6px 4px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .bar-col {
+      flex: 1;
+      min-width: 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+    }
+    .bar-num { font-size: 10.5px; color: var(--accent); font-weight: 800; }
+    .bar-fill {
+      width: 100%;
+      max-width: 26px;
+      min-height: 4px;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, #34d399, #059669);
+      transition: height 0.25s ease;
+    }
+    .bar-day { font-size: 10px; color: var(--muted); white-space: nowrap; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .stat-list {
+      display: grid;
+      gap: 10px;
+    }
+    .stat-row {
+      display: grid;
+      gap: 5px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    .stat-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .stat-name { font-weight: 700; color: var(--text); word-break: break-word; }
+    .stat-count { font-weight: 900; color: var(--accent); white-space: nowrap; }
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #172030;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+    }
+    .status-err {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+      font-size: 12.5px;
+      display: none;
+    }
+    .empty { color: var(--muted); font-size: 13px; padding: 14px 4px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo-box" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+              <circle cx="17" cy="18" r="8" fill="#1E293B"/>
+              <circle cx="47" cy="18" r="8" fill="#1E293B"/>
+              <ellipse cx="32" cy="34" rx="22" ry="19" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+              <ellipse cx="23" cy="30" rx="5.5" ry="6.5" transform="rotate(-12 23 30)" fill="#1E293B"/>
+              <ellipse cx="41" cy="30" rx="5.5" ry="6.5" transform="rotate(12 41 30)" fill="#1E293B"/>
+              <circle cx="24" cy="29" r="1.8" fill="#FFFFFF"/>
+              <circle cx="40" cy="29" r="1.8" fill="#FFFFFF"/>
+              <path d="M27 42L32 48L37 42H34V35H30V42H27Z" fill="#22C55E"/>
+            </svg>
+          </div>
+          <div>
+            <h1>لوحة تحكم PandaSave</h1>
+            <p>متابعة الزوار الحقيقيين وتحميلات الـ APK ومصادر الزيارات لحظياً</p>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="refresh-btn" type="button" class="btn btn-primary">🔄 تحديث الأرقام</button>
+          <a class="btn" href="/">🌐 الموقع الرئيسي</a>
+          <a class="btn" href="https://pandasave.goatcounter.com" target="_blank" rel="noopener noreferrer">GoatCounter ↗</a>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="pills" role="group" aria-label="الفترة الزمنية">
+          <button type="button" class="pill-btn" data-days="1">اليوم</button>
+          <button type="button" class="pill-btn active" data-days="7">آخر 7 أيام</button>
+          <button type="button" class="pill-btn" data-days="30">آخر 30 يوم</button>
+          <button type="button" class="pill-btn" data-days="365">كل الوقت</button>
+        </div>
+
+        <div class="owner-pill">
+          <span>🛡️ جهازك مستثنى تلقائياً من الإحصائيات</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="token-card" class="card token-card">
+      <div class="token-head">
+        <h2>🔑 ربط إحصائيات الزوار (مرة واحدة فقط)</h2>
+        <a class="btn btn-soft" href="https://pandasave.goatcounter.com/user/api" target="_blank" rel="noopener noreferrer">
+          إنشاء توكن قراءة من GoatCounter ↗
+        </a>
+      </div>
+      <p class="hint">
+        افتح الرابط اللي فوق، اضغط <strong>Add new</strong>، علّم على <strong>Read statistics</strong> فقط، وانسخ التوكن والصقه هنا. التوكن بيتحفظ في متصفحك لوحده ومحدش غيرك يشوفه.
+      </p>
+      <div class="token-row">
+        <input id="gc-token-input" type="password" class="token-input" placeholder="Paste your GoatCounter API token here..." />
+        <button id="save-token-btn" type="button" class="btn btn-primary">حفظ وعرض الإحصائيات</button>
+        <button id="clear-token-btn" type="button" class="btn" style="display:none;">تغيير / مسح التوكن</button>
+      </div>
+      <div id="api-error" class="status-err"></div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-label">👥 زوار الموقع (الحقيقيين)</span>
+        <span id="kpi-visitors" class="kpi-val accent">—</span>
+        <span id="kpi-visitors-sub" class="kpi-sub">بانتظار ربط التوكن</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">⬇️ ضغطات زر تحميل APK</span>
+        <span id="kpi-dl-clicks" class="kpi-val">—</span>
+        <span id="kpi-dl-clicks-sub" class="kpi-sub">ضغطات الموقع</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">📦 تحميلات APK الفعلية</span>
+        <span id="kpi-gh-total" class="kpi-val accent">—</span>
+        <span id="kpi-gh-latest" class="kpi-sub">من GitHub Releases</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">💚 ضغطات الدعم وGitHub</span>
+        <span id="kpi-extra-clicks" class="kpi-val">—</span>
+        <span class="kpi-sub">InstaPay + Releases</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>📈 الزوار حسب اليوم</span>
+        <span id="chart-range-label" class="hint">آخر 7 أيام</span>
+      </div>
+      <div id="daily-chart" class="chart-box">
+        <div class="empty" style="width:100%;align-self:center;">اربط التوكن لعرض رسم الزوار اليومي</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="section-title">
+          <span>🌍 مصادر الزيارات (يوتيوب / تيك توك...)</span>
+        </div>
+        <div id="refs-list" class="stat-list">
+          <div class="empty">لا توجد بيانات زيارات بعد</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>🗺️ الدول والأجهزة</span>
+        </div>
+        <div id="geo-sys-list" class="stat-list">
+          <div class="empty">لا توجد بيانات دول أو أجهزة بعد</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>🚀 تحميلات كل إصدارات PandaSave (GitHub Releases)</span>
+        <span id="gh-sync-time" class="hint"></span>
+      </div>
+      <div id="releases-list" class="stat-list">
+        <div class="empty">جاري تحميل بيانات GitHub Releases...</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var TOKEN_KEY = "ps_gc_read_token";
+      var selectedDays = 7;
+
+      var tokenInput = document.getElementById("gc-token-input");
+      var saveBtn = document.getElementById("save-token-btn");
+      var clearBtn = document.getElementById("clear-token-btn");
+      var tokenCard = document.getElementById("token-card");
+      var errBox = document.getElementById("api-error");
+
+      function getToken() {
+        try { return (localStorage.getItem(TOKEN_KEY) || "").trim(); } catch (e) { return ""; }
+      }
+
+      function setToken(val) {
+        try {
+          if (val) localStorage.setItem(TOKEN_KEY, val);
+          else localStorage.removeItem(TOKEN_KEY);
+        } catch (e) {}
+      }
+
+      function showErr(msg) {
+        if (!errBox) return;
+        errBox.textContent = msg;
+        errBox.style.display = msg ? "block" : "none";
+      }
+
+      function isoDateOffset(daysAgo) {
+        var d = new Date(Date.now() - daysAgo * 86400000);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function gcFetch(path, token) {
+        return fetch("https://pandasave.goatcounter.com" + path, {
+          headers: { "Authorization": "Bearer " + token }
+        }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        });
+      }
+
+      function renderStatList(containerId, items, emptyText) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        if (!items || !items.length) {
+          el.innerHTML = '<div class="empty">' + emptyText + "</div>";
+          return;
+        }
+        var maxVal = items.reduce(function (m, it) { return Math.max(m, it.count || 0); }, 1);
+        el.innerHTML = items.slice(0, 8).map(function (it) {
+          var pct = Math.max(6, Math.round(((it.count || 0) / maxVal) * 100));
+          var safeName = String(it.name || "مباشر / غير محدد")
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          return (
+            '<div class="stat-row">' +
+              '<div class="stat-row-top">' +
+                '<span class="stat-name">' + safeName + "</span>" +
+                '<span class="stat-count">' + (it.count || 0) + "</span>" +
+              "</div>" +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function renderDailyChart(stats) {
+        var box = document.getElementById("daily-chart");
+        if (!box) return;
+        if (!stats || !stats.length) {
+          box.innerHTML = '<div class="empty" style="width:100%;align-self:center;">لا توجد زيارات مسجلة في هذه الفترة بعد</div>';
+          return;
+        }
+        var slice = stats.slice(-14);
+        var maxDaily = slice.reduce(function (m, s) { return Math.max(m, s.daily || 0); }, 1);
+        box.innerHTML = slice.map(function (s) {
+          var val = s.daily || 0;
+          var hPct = val > 0 ? Math.max(10, Math.round((val / maxDaily) * 100)) : 4;
+          var dayLabel = String(s.day || "").slice(5);
+          return (
+            '<div class="bar-col">' +
+              '<span class="bar-num">' + val + "</span>" +
+              '<div class="bar-fill" style="height:' + hPct + '%"></div>' +
+              '<span class="bar-day" dir="ltr">' + dayLabel + "</span>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function loadGoatCounterStats() {
+        var token = getToken();
+        if (!token) {
+          if (clearBtn) clearBtn.style.display = "none";
+          return;
+        }
+        if (clearBtn) clearBtn.style.display = "inline-flex";
+        if (tokenInput) tokenInput.value = token;
+        showErr("");
+
+        var start = isoDateOffset(selectedDays === 1 ? 0 : selectedDays - 1);
+        var end = isoDateOffset(0);
+        var qs = "?start=" + encodeURIComponent(start) + "&end=" + encodeURIComponent(end);
+
+        Promise.all([
+          gcFetch("/api/v0/stats/total" + qs, token),
+          gcFetch("/api/v0/stats/hits" + qs, token),
+          gcFetch("/api/v0/stats/toprefs" + qs, token).catch(function () { return { stats: [] }; }),
+          gcFetch("/api/v0/stats/locations" + qs, token).catch(function () { return { stats: [] }; }),
+          gcFetch("/api/v0/stats/systems" + qs, token).catch(function () { return { stats: [] }; })
+        ]).then(function (res) {
+          var tot = res[0] || {};
+          var hitsResp = res[1] || {};
+          var refs = (res[2] && res[2].stats) || [];
+          var locs = (res[3] && res[3].stats) || [];
+          var sys = (res[4] && res[4].stats) || [];
+
+          var totalAll = tot.total || 0;
+          var totalEvents = tot.total_events || 0;
+          var pageVisitors = Math.max(0, totalAll - totalEvents);
+
+          var hits = hitsResp.hits || [];
+          var dlClicks = 0;
+          var extraClicks = 0;
+          hits.forEach(function (h) {
+            var p = String(h.path || "");
+            if (p === "/download-apk") dlClicks += (h.count || 0);
+            if (p === "/github-releases" || p === "/support-instapay") extraClicks += (h.count || 0);
+          });
+
+          document.getElementById("kpi-visitors").textContent = pageVisitors.toLocaleString("en-US");
+          document.getElementById("kpi-visitors-sub").textContent = "خلال الفترة المحددة (" + start + ")";
+          document.getElementById("kpi-dl-clicks").textContent = dlClicks.toLocaleString("en-US");
+          var conv = pageVisitors > 0 ? Math.round((dlClicks / pageVisitors) * 100) + "% نسبة التحويل" : "من إجمالي الزوار";
+          document.getElementById("kpi-dl-clicks-sub").textContent = conv;
+          document.getElementById("kpi-extra-clicks").textContent = extraClicks.toLocaleString("en-US");
+
+          renderDailyChart(tot.stats || []);
+          renderStatList("refs-list", refs, "لا توجد مصادر إحالة في هذه الفترة بعد");
+
+          var combined = locs.map(function (l) {
+            return { name: "🌍 " + (l.name || "غير محدد"), count: l.count };
+          }).concat(sys.map(function (s) {
+            return { name: "📱 " + (s.name || "جهاز"), count: s.count };
+          }));
+          renderStatList("geo-sys-list", combined, "لا توجد بيانات دول أو أجهزة بعد");
+        }).catch(function (err) {
+          showErr("تعذر الاتصال بـ GoatCounter (" + err.message + ") — تأكد أن التوكن فيه صلاحية Read statistics.");
+        });
+      }
+
+      function loadGitHubReleases() {
+        fetch("https://api.github.com/repos/anahbk12/pandasave-updates/releases?per_page=15", { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (rels) {
+            if (!Array.isArray(rels)) return;
+            var totalDl = 0;
+            var latestTag = "";
+            var latestDl = 0;
+            var rows = [];
+
+            rels.forEach(function (rel, idx) {
+              var apk = (rel.assets || []).find(function (a) { return /\.apk$/i.test(a.name || ""); });
+              if (!apk) return;
+              var cnt = apk.download_count || 0;
+              totalDl += cnt;
+              if (idx === 0) {
+                latestTag = rel.tag_name || "";
+                latestDl = cnt;
+              }
+              var mb = apk.size ? (apk.size / (1024 * 1024)).toFixed(0) + " MB" : "";
+              rows.push({
+                name: rel.tag_name + (mb ? " (" + mb + ")" : ""),
+                count: cnt
+              });
+            });
+
+            document.getElementById("kpi-gh-total").textContent = totalDl.toLocaleString("en-US");
+            document.getElementById("kpi-gh-latest").textContent = latestTag
+              ? ("آخر إصدار " + latestTag + ": " + latestDl + " تحميل")
+              : "إجمالي كل الإصدارات";
+            document.getElementById("gh-sync-time").textContent = "محدّث تلقائياً من GitHub";
+            renderStatList("releases-list", rows, "لا توجد إصدارات منشورة");
+          })
+          .catch(function () {});
+      }
+
+      document.querySelectorAll(".pill-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".pill-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          selectedDays = parseInt(btn.getAttribute("data-days") || "7", 10);
+          document.getElementById("chart-range-label").textContent = btn.textContent;
+          loadGoatCounterStats();
+        });
+      });
+
+      if (saveBtn) {
+        saveBtn.addEventListener("click", function () {
+          var v = (tokenInput.value || "").trim();
+          if (!v) {
+            showErr("من فضلك الصق التوكن أولاً.");
+            return;
+          }
+          setToken(v);
+          loadGoatCounterStats();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          setToken("");
+          if (tokenInput) tokenInput.value = "";
+          clearBtn.style.display = "none";
+          showErr("");
+        });
+      }
+
+      document.getElementById("refresh-btn").addEventListener("click", function () {
+        loadGitHubReleases();
+        loadGoatCounterStats();
+      });
+
+      loadGitHubReleases();
+      loadGoatCounterStats();
+    })();
+  </script>
+</body>
+</html>
