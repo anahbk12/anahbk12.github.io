@@ -391,6 +391,93 @@
       padding-top: 2px;
     }
     .donate-feedback[hidden] { display: none; }
+    .social-card {
+      border-color: rgba(56, 189, 248, 0.25);
+      display: grid;
+      gap: 14px;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .social-item:hover {
+      transform: translateY(-2px);
+    }
+    .social-item.tiktok:hover {
+      border-color: rgba(45, 212, 191, 0.65);
+      box-shadow: 0 10px 24px rgba(45, 212, 191, 0.14);
+    }
+    .social-item.instagram:hover {
+      border-color: rgba(236, 72, 153, 0.65);
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.14);
+    }
+    .social-item.youtube:hover {
+      border-color: rgba(239, 68, 68, 0.65);
+      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.14);
+    }
+    .social-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .social-logo.tiktok-bg {
+      background: #0b0f17;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+    .social-logo.ig-bg {
+      background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+    }
+    .social-logo.yt-bg {
+      background: #ef4444;
+    }
+    .social-meta {
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+      flex: 1;
+    }
+    .social-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .social-handle {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      direction: ltr;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .social-arrow {
+      font-size: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -428,18 +515,18 @@
         <span class="pill">إنستغرام (ريلز + كل الصور)</span>
         <span class="pill">يوتيوب HD &amp; MP3</span>
         <span class="pill">فيسبوك (فيديو + صور)</span>
-        <span class="pill">واتساب (حفظ + قص الحالات 30 ث)</span>
+        <span class="pill">واتساب (حفظ ومشاهدة الحالات)</span>
       </div>
 
       <a id="download-btn"
          class="cta-btn"
-         href="https://github.com/anahbk12/pandasave-updates/releases/download/v2.5.7/PandaSave-v2.5.7.apk">
+         href="https://github.com/anahbk12/pandasave-updates/releases/download/v2.5.8/PandaSave-v2.5.8.apk">
         <span>⬇️</span>
-        <span id="download-label">تحميل PandaSave للأندرويد <span dir="ltr">(109 MB • v2.5.7)</span></span>
+        <span id="download-label">تحميل PandaSave للأندرويد <span dir="ltr">(109 MB • v2.5.8)</span></span>
       </a>
 
       <div id="version-meta" class="meta-line">
-        <span dir="ltr">109 MB • v2.5.7</span> • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات
+        <span dir="ltr">109 MB • v2.5.8</span> • أندرويد 7.0+ • الحفظ مباشر في الاستوديو والتنزيلات
       </div>
 
       <div class="trust-box" aria-label="الأمان والتحقق">
@@ -449,13 +536,13 @@
         <div class="trust-links">
           <a id="release-page-link"
              class="trust-badge-link"
-             href="https://github.com/anahbk12/pandasave-updates/releases/tag/v2.5.7"
+             href="https://github.com/anahbk12/pandasave-updates/releases/tag/v2.5.8"
              target="_blank"
              rel="noopener noreferrer">
             <span>📦 صفحة الإصدار الرسمي على GitHub Releases</span>
           </a>
           <span id="sha-badge" class="sha-pill" dir="ltr" title="SHA-256 Official Release Digest">
-            SHA-256: 046d09f7…4421
+            SHA-256: 30ad16db…f72a
           </span>
         </div>
       </div>
@@ -480,8 +567,8 @@
         <p>نزّل صور المنشورات والألبومات الكاملة (Carousels) من <strong>X (تويتر)</strong> و<strong>تيك توك</strong> و<strong>إنستغرام</strong> و<strong>فيسبوك</strong> بأعلى دقة وفي الاستوديو مباشرة.</p>
       </div>
       <div class="feature">
-        <h2>🎬 جودات متعددة + صوت MP3</h2>
-        <p>حمّل الفيديوهات بجودة HD / 720p / 480p أو استخرج الصوت MP3 مباشرة مع حفظ سريع في مجلد التنزيلات والاستوديو.</p>
+        <h2>🎬 مشغّل فيديو وأغاني داخلي + جودات متعددة</h2>
+        <p>حمّل بجودة HD / 1080p / 720p / 480p أو MP3، وشغّل فيديوهاتك وأغانيك مباشرةً جوه التطبيق وفي الخلفية على طريقة تليجرام.</p>
       </div>
       <div class="feature">
         <h2>⚡ مشاركة سريعة وتحديثات تلقائية</h2>
@@ -529,6 +616,71 @@
       <p id="donate-feedback" class="donate-feedback" hidden>
         ✅ تم نسخ حساب InstaPay — افتح تطبيق InstaPay وألصق في التحويل لرقم موبايل 💚
       </p>
+    </section>
+
+    <section class="card social-card" aria-label="الحسابات الرسمية لـ PandaSave">
+      <div class="donate-head">
+        <div class="donate-icon" aria-hidden="true">📣</div>
+        <div>
+          <h2>تابع الحسابات الرسمية لـ PandaSave</h2>
+          <p>شروحات سريعة، أخبار التحديثات الجديدة، وطرق استخدام المميزات أول بأول.</p>
+        </div>
+      </div>
+
+      <div class="social-grid">
+        <a class="social-item tiktok"
+           href="https://www.tiktok.com/@pandasave"
+           target="_blank"
+           rel="noopener noreferrer">
+          <div class="social-logo tiktok-bg" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#2dd4bf" transform="translate(-0.7,-0.5)"/>
+              <path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#fb7185" transform="translate(0.7,0.5)" opacity="0.88"/>
+              <path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="social-meta">
+            <span class="social-name">تيك توك</span>
+            <span class="social-handle">@pandasave</span>
+          </div>
+          <span class="social-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="social-item instagram"
+           href="https://www.instagram.com/pandasave.app/"
+           target="_blank"
+           rel="noopener noreferrer">
+          <div class="social-logo ig-bg" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="5.2" stroke="#ffffff" stroke-width="2.1"/>
+              <circle cx="12" cy="12" r="4.1" stroke="#ffffff" stroke-width="2.1"/>
+              <circle cx="17.4" cy="6.6" r="1.25" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="social-meta">
+            <span class="social-name">إنستغرام</span>
+            <span class="social-handle">@pandasave.app</span>
+          </div>
+          <span class="social-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="social-item youtube"
+           href="https://www.youtube.com/@pandasave_app"
+           target="_blank"
+           rel="noopener noreferrer">
+          <div class="social-logo yt-bg" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.47a2.75 2.75 0 0 0-1.94 1.94A28.6 28.6 0 0 0 1.95 12c0 1.67.16 3.31.47 4.81a2.75 2.75 0 0 0 1.94 1.94c1.71.47 7.64.47 7.64.47s5.93 0 7.64-.47a2.75 2.75 0 0 0 1.94-1.94c.31-1.5.47-3.14.47-4.81 0-1.67-.16-3.31-.47-4.81Z" fill="#ffffff" opacity="0.18"/>
+              <path d="M10 15.2V8.8L15.6 12L10 15.2Z" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="social-meta">
+            <span class="social-name">يوتيوب</span>
+            <span class="social-handle">@pandasave_app</span>
+          </div>
+          <span class="social-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
 
     <footer class="card policy" dir="ltr">
